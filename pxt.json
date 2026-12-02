@@ -1,0 +1,28 @@
+{
+    "name": "unbdev-dht11",
+    "version": "0.1.0",
+    "description": "DHT11 temperature and humidity sensor blocks for UNBdev.board pin terminals",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*",
+        "unbdev-board": "github:unb-ece/pxt-unbdev-board#v0.3.0"
+    },
+    "files": [
+        "dht11.ts",
+        "docs/dht11.md",
+        "docs/reference/dht11/create.md",
+        "docs/reference/dht11/temperature.md",
+        "docs/reference/dht11/humidity.md",
+        "docs/reference/dht11/last-error.md"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "public": true,
+    "supportedTargets": [
+        "microbit"
+    ],
+    "disablesVariants": [
+        "mbdal"
+    ]
+}
