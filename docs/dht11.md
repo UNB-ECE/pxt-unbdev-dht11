@@ -40,12 +40,11 @@ P0, P1, P2, P8, 3.3V**:
 Open the **UNBdev.board DHT11** category and place the create block in **on
 start**:
 
-* **UNBdev.board DHT11 on P8/P0/P1/P2** — creates an instance and a variable
+* **UNBdev.board DHT11 temperature & humidity sensor on P8/P0/P1/P2** — creates an instance and a variable
   called **dht11**.
 * **temperature in °C / °F** — the air temperature.
 * **humidity (%)** — the relative humidity.
-* **last error** — **none**, **not present**, **timeout**, or **invalid
-  data**: the problem with the newest reading.
+* **last problem** — **no problem**, **sensor not found**, **no answer**, or **bad reading**: the problem with the newest reading.
 
 A weather station that shows the temperature and humidity:
 
@@ -71,16 +70,16 @@ basic.forever(function () {
 ## Errors
 
 When the newest reading fails, **temperature** and **humidity** return
-**NaN** ("not a number") and **last error** says why:
+**NaN** ("not a number") and **last problem** says why:
 
 | Last error | Meaning | Check |
 |---|---|---|
-| **none** | The reading is good. | |
-| **not present** | The sensor did not answer the start signal. | **S** is on the chosen terminal, **+** on **3.3V**, **-** on **GND**. |
-| **timeout** | The sensor stopped part-way through. | A loose wire, or a long cable. |
-| **invalid data** | The checksum did not match, or the values are impossible. | Usually a one-off glitch; the next reading a second later is normally fine. |
+| **no problem** | The reading is good. | |
+| **sensor not found** | The sensor did not answer the start signal. | **S** is on the chosen terminal, **+** on **3.3V**, **-** on **GND**. |
+| **no answer** | The sensor stopped part-way through. | A loose wire, or a long cable. |
+| **bad reading** | The checksum did not match, or the values are impossible. | Usually a one-off glitch; the next reading a second later is normally fine. |
 
-To skip failed readings, check **last error** before using the values:
+To skip failed readings, check **last problem** before using the values:
 
 ```blocks
 let dht11 = UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
@@ -135,10 +134,10 @@ basic.forever(function () {
 
 | Symptom | Check |
 |---|---|
-| Always **not present** | Wiring and power; that the pin in the create block matches the terminal. |
-| Often **invalid data** or **timeout** | A loose wire; keep the cable under about 1 m; avoid running music on the same pin. |
+| Always **sensor not found** | Wiring and power; that the pin in the create block matches the terminal. |
+| Often **bad reading** or **no answer** | A loose wire; keep the cable under about 1 m; avoid running music on the same pin. |
 | Temperature a few degrees high | The DHT11 is only ±2 °C, and heat from the board or your hand reaches it. Keep it away from the board and wait a minute. |
-| NaN on the screen | The newest reading failed; see **last error**. |
+| NaN on the screen | The newest reading failed; see **last problem**. |
 
 ## Provenance
 
@@ -163,9 +162,9 @@ reads the pin, and must be confirmed on hardware:
 
 * readings on P8, P0, P1 and P2 compared with a reference thermometer and
   hygrometer;
-* how often readings fail (**timeout** / **invalid data**) over 10 minutes of
+* how often readings fail (**no answer** / **bad reading**) over 10 minutes of
   continuous use, with and without the LED display and music in use;
-* **not present** with the sensor unplugged, without the program hanging;
+* **sensor not found** with the sensor unplugged, without the program hanging;
 * the board revision, module type (3-pin or 4-pin), and micro:bit version
   used.
 

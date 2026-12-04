@@ -1,4 +1,4 @@
-# Last error
+# Last problem
 
 Find out whether the newest DHT11 reading worked.
 
@@ -8,16 +8,16 @@ UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8).lastError()
 
 ## Returns
 
-* **none**: the reading is good.
-* **not present**: the sensor did not answer. Check the wiring and power.
-* **timeout**: the sensor stopped part-way through. Check for a loose wire.
-* **invalid data**: the checksum did not match or the values are
+* **no problem**: the reading is good.
+* **sensor not found**: the sensor did not answer. Check the wiring and power.
+* **no answer**: the sensor stopped part-way through. Check for a loose wire.
+* **bad reading**: the checksum did not match or the values are
   impossible. Usually a one-off glitch.
 
 ## Usage notes
 
 When the newest reading fails, **temperature** and **humidity** return
-**NaN**. Check **last error** before using the values. This block does not
+**NaN**. Check **last problem** before using the values. This block does not
 take a new reading; it reports on the last one.
 
 ## Example

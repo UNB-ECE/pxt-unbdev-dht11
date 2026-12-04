@@ -24,12 +24,11 @@ dialog. The package declares:
 
 After import, the **UNBdev.board DHT11** category provides:
 
-* **UNBdev.board DHT11 on P8/P0/P1/P2** — create an instance and a variable
+* **UNBdev.board DHT11 temperature & humidity sensor on P8/P0/P1/P2** — create an instance and a variable
   called **dht11**.
 * **temperature in °C / °F** and **humidity (%)** — the newest reading, or
   NaN when it failed.
-* **last error** — **none**, **not present**, **timeout**, or **invalid
-  data**.
+* **last problem** — **no problem**, **sensor not found**, **no answer**, or **bad reading**.
 
 A typical program:
 
@@ -76,7 +75,7 @@ pending, in particular the bit timing on real hardware:
 * readings on P8, P0, P1 and P2 against a reference thermometer and
   hygrometer;
 * the failure rate over 10 minutes of continuous reading;
-* **not present** with the sensor unplugged, without the program hanging.
+* **sensor not found** with the sensor unplugged, without the program hanging.
 
 Treat the examples as API documentation, not a hardware validation claim.
 

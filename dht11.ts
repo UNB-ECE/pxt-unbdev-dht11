@@ -17,7 +17,7 @@
  */
 //% color=#00897B icon="" block="UNBdev.board DHT11"
 //% weight=340
-//% groups='["Read", "Diagnostics"]'
+//% groups='["Read", "Check"]'
 namespace UNBdevDHT11 {
     /** UNBdev.board pin terminals. P8 is digital-only, which suits the DHT11. */
     export enum Terminal {
@@ -41,13 +41,13 @@ namespace UNBdevDHT11 {
 
     /** Problem with the newest reading. */
     export enum ErrorCode {
-        //% block="none"
+        //% block="no problem"
         None = 0,
-        //% block="not present"
+        //% block="sensor not found"
         NotPresent = 1,
-        //% block="timeout"
+        //% block="no answer"
         Timeout = 2,
-        //% block="invalid data"
+        //% block="bad reading"
         InvalidData = 3
     }
 
@@ -198,9 +198,9 @@ namespace UNBdevDHT11 {
 
         /** The problem with the newest reading, or none. */
         //% blockId=unbdev_dht11_last_error
-        //% block="$this last error"
+        //% block="$this last problem"
         //% this.shadow=variables_get this.defl=dht11
-        //% group="Diagnostics"
+        //% group="Check"
         //% weight=40
         //% help=github:unbdev-dht11/docs/reference/dht11/last-error
         lastError(): ErrorCode {
@@ -260,7 +260,7 @@ namespace UNBdevDHT11 {
 
     /** Create a DHT11 temperature and humidity sensor on a UNBdev.board pin terminal. */
     //% blockId=unbdev_dht11_create
-    //% block="UNBdev.board DHT11 on $terminal"
+    //% block="UNBdev.board DHT11 temperature & humidity sensor on $terminal"
     //% terminal.defl=UNBdevDHT11.Terminal.P8
     //% blockSetVariable="dht11"
     //% group="Read"

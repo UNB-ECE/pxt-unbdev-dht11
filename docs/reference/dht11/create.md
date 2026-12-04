@@ -1,4 +1,4 @@
-# Create a DHT11
+# Create a temperature and humidity sensor
 
 Create a DHT11 temperature and humidity sensor on a UNBdev.board pin
 terminal.
@@ -49,7 +49,7 @@ basic.forever(function () {
 
 ## See also
 
-**temperature**, **humidity**, **last error**
+**temperature**, **humidity**, **last problem**
 
 ```package
 unbdev-dht11=github:UNB-ECE/pxt-unbdev-dht11

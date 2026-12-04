@@ -13,7 +13,7 @@ UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8).temperature(UNBdevDHT11.Tempera
 ## Returns
 
 * The temperature in the chosen unit, or **NaN** when the newest reading
-  failed. Check **last error** after a NaN.
+  failed. Check **last problem** after a NaN.
 
 ## Usage notes
 
@@ -37,7 +37,7 @@ basic.forever(function () {
 
 ## See also
 
-**humidity**, **last error**
+**humidity**, **last problem**
 
 ```package
 unbdev-dht11=github:UNB-ECE/pxt-unbdev-dht11
