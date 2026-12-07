@@ -97,9 +97,7 @@ basic.forever(function () {
 ## Example: comfort monitor
 
 Send both values to the Data Viewer every two seconds and show a happy face
-when the room is comfortable (20 to 24 °C and 30 to 60 % humidity). No
-buttons are used, so it works the same on the green Rev 4.1 and the black
-Rev 5.2 board.
+when the room is comfortable (20 to 24 °C and 30 to 60 % humidity).
 
 ```typescript
 let dht11 = UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
