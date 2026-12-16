@@ -25,18 +25,19 @@ dialog. The package declares:
 After import, the **UNBdev.board DHT11** category provides:
 
 * **UNBdev.board DHT11 temperature & humidity sensor on P8/P0/P1/P2** — create an instance and a variable
-  called **dht11**.
+  called **dht11Sensor**.
 * **temperature in °C / °F** and **humidity (%)** — the newest reading, or
   NaN when it failed.
-* **last problem** — **no problem**, **sensor not found**, **no answer**, or **bad reading**.
+* **last problem** — **no problem**, **sensor not found**, **sensor not answering**, or **bad reading**.
+* **problem** — a problem value (such as **no problem**) to compare with **last problem**.
 
 A typical program:
 
 ```blocks
-let dht11 = UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
+let dht11Sensor = UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8)
 basic.forever(function () {
-    serial.writeValue("temperature", dht11.temperature(UNBdevDHT11.TemperatureUnit.Celsius))
-    serial.writeValue("humidity", dht11.humidity())
+    serial.writeValue("temperature", dht11Sensor.temperature(UNBdevDHT11.TemperatureUnit.Celsius))
+    serial.writeValue("humidity", dht11Sensor.humidity())
     basic.pause(2000)
 })
 ```

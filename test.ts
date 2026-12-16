@@ -57,20 +57,20 @@ control.assert(UNBdevDHT11.toFahrenheit(25) == 77, "DHT11 25 C is 77 F")
 control.assert(UNBdevDHT11.toFahrenheit(-10) == 14, "DHT11 -10 C is 14 F")
 
 // Validity.
-control.assert(UNBdevDHT11.errorForBytes(ROOM) == UNBdevDHT11.ErrorCode.None, "DHT11 room reading valid")
-control.assert(UNBdevDHT11.errorForBytes([55, 0, 23, 0, 77]) == UNBdevDHT11.ErrorCode.InvalidData, "DHT11 bad checksum invalid")
-control.assert(UNBdevDHT11.errorForBytes([0, 0, 0, 0, 0]) == UNBdevDHT11.ErrorCode.InvalidData, "DHT11 all zero invalid")
-control.assert(UNBdevDHT11.errorForBytes([101, 0, 20, 0, 121]) == UNBdevDHT11.ErrorCode.InvalidData, "DHT11 humidity over 100 invalid")
-control.assert(UNBdevDHT11.errorForBytes([50, 0, 61, 0, 111]) == UNBdevDHT11.ErrorCode.InvalidData, "DHT11 temperature over 60 invalid")
-control.assert(UNBdevDHT11.errorForBytes([50, 0, 60, 0, 110]) == UNBdevDHT11.ErrorCode.None, "DHT11 60 C valid")
-control.assert(UNBdevDHT11.errorForBytes([]) == UNBdevDHT11.ErrorCode.InvalidData, "DHT11 no bytes invalid")
+control.assert(UNBdevDHT11.problemForBytes(ROOM) == UNBdevDHT11.Problem.None, "DHT11 room reading valid")
+control.assert(UNBdevDHT11.problemForBytes([55, 0, 23, 0, 77]) == UNBdevDHT11.Problem.BadReading, "DHT11 bad checksum invalid")
+control.assert(UNBdevDHT11.problemForBytes([0, 0, 0, 0, 0]) == UNBdevDHT11.Problem.BadReading, "DHT11 all zero invalid")
+control.assert(UNBdevDHT11.problemForBytes([101, 0, 20, 0, 121]) == UNBdevDHT11.Problem.BadReading, "DHT11 humidity over 100 invalid")
+control.assert(UNBdevDHT11.problemForBytes([50, 0, 61, 0, 111]) == UNBdevDHT11.Problem.BadReading, "DHT11 temperature over 60 invalid")
+control.assert(UNBdevDHT11.problemForBytes([50, 0, 60, 0, 110]) == UNBdevDHT11.Problem.None, "DHT11 60 C valid")
+control.assert(UNBdevDHT11.problemForBytes([]) == UNBdevDHT11.Problem.BadReading, "DHT11 no bytes invalid")
 
 // Compile the public API without performing hardware I/O.
 if (false) {
-    const dht11 = UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
-    const c = dht11.temperature(UNBdevDHT11.TemperatureUnit.Celsius)
-    const f = dht11.temperature(UNBdevDHT11.TemperatureUnit.Fahrenheit)
-    const h = dht11.humidity()
-    if (dht11.lastError() != UNBdevDHT11.ErrorCode.None) basic.showIcon(IconNames.No)
+    const dht11Sensor = UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8)
+    const c = dht11Sensor.temperature(UNBdevDHT11.TemperatureUnit.Celsius)
+    const f = dht11Sensor.temperature(UNBdevDHT11.TemperatureUnit.Fahrenheit)
+    const h = dht11Sensor.humidity()
+    if (dht11Sensor.lastProblem() != UNBdevDHT11.Problem.None) basic.showIcon(IconNames.No)
     basic.showNumber(c + f + h)
 }

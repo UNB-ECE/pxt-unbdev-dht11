@@ -41,18 +41,19 @@ Open the **UNBdev.board DHT11** category and place the create block in **on
 start**:
 
 * **UNBdev.board DHT11 temperature & humidity sensor on P8/P0/P1/P2** — creates an instance and a variable
-  called **dht11**.
+  called **dht11Sensor**.
 * **temperature in °C / °F** — the air temperature.
 * **humidity (%)** — the relative humidity.
-* **last problem** — **no problem**, **sensor not found**, **no answer**, or **bad reading**: the problem with the newest reading.
+* **last problem** — **no problem**, **sensor not found**, **sensor not answering**, or **bad reading**: the problem with the newest reading.
+* **problem** — a problem value (such as **no problem**) to compare with **last problem**.
 
 A weather station that shows the temperature and humidity:
 
 ```blocks
-let dht11 = UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
+let dht11Sensor = UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8)
 basic.forever(function () {
-    basic.showString("T" + dht11.temperature(UNBdevDHT11.TemperatureUnit.Celsius))
-    basic.showString("H" + dht11.humidity())
+    basic.showString("T" + dht11Sensor.temperature(UNBdevDHT11.TemperatureUnit.Celsius))
+    basic.showString("H" + dht11Sensor.humidity())
     basic.pause(2000)
 })
 ```
@@ -67,25 +68,25 @@ basic.forever(function () {
 * The DHT11 reports whole degrees and whole percent on most modules; newer
   parts also report tenths of a degree.
 
-## Errors
+## Problems
 
 When the newest reading fails, **temperature** and **humidity** return
 **NaN** ("not a number") and **last problem** says why:
 
-| Last error | Meaning | Check |
+| Last problem | Meaning | Check |
 |---|---|---|
 | **no problem** | The reading is good. | |
 | **sensor not found** | The sensor did not answer the start signal. | **S** is on the chosen terminal, **+** on **3.3V**, **-** on **GND**. |
-| **no answer** | The sensor stopped part-way through. | A loose wire, or a long cable. |
+| **sensor not answering** | The sensor stopped part-way through. | A loose wire, or a long cable. |
 | **bad reading** | The checksum did not match, or the values are impossible. | Usually a one-off glitch; the next reading a second later is normally fine. |
 
 To skip failed readings, check **last problem** before using the values:
 
 ```blocks
-let dht11 = UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
+let dht11Sensor = UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8)
 basic.forever(function () {
-    let temperature = dht11.temperature(UNBdevDHT11.TemperatureUnit.Celsius)
-    if (dht11.lastError() == UNBdevDHT11.ErrorCode.None) {
+    let temperature = dht11Sensor.temperature(UNBdevDHT11.TemperatureUnit.Celsius)
+    if (dht11Sensor.lastProblem() == UNBdevDHT11.Problem.None) {
         basic.showNumber(temperature)
     } else {
         basic.showIcon(IconNames.No)
@@ -100,11 +101,11 @@ Send both values to the Data Viewer every two seconds and show a happy face
 when the room is comfortable (20 to 24 °C and 30 to 60 % humidity).
 
 ```typescript
-let dht11 = UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
+let dht11Sensor = UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8)
 basic.forever(function () {
-    let t = dht11.temperature(UNBdevDHT11.TemperatureUnit.Celsius)
-    let h = dht11.humidity()
-    if (dht11.lastError() == UNBdevDHT11.ErrorCode.None) {
+    let t = dht11Sensor.temperature(UNBdevDHT11.TemperatureUnit.Celsius)
+    let h = dht11Sensor.humidity()
+    if (dht11Sensor.lastProblem() == UNBdevDHT11.Problem.None) {
         serial.writeValue("temperature", t)
         serial.writeValue("humidity", h)
         if (t >= 20 && t <= 24 && h >= 30 && h <= 60) {
@@ -133,7 +134,7 @@ basic.forever(function () {
 | Symptom | Check |
 |---|---|
 | Always **sensor not found** | Wiring and power; that the pin in the create block matches the terminal. |
-| Often **bad reading** or **no answer** | A loose wire; keep the cable under about 1 m; avoid running music on the same pin. |
+| Often **bad reading** or **sensor not answering** | A loose wire; keep the cable under about 1 m; avoid running music on the same pin. |
 | Temperature a few degrees high | The DHT11 is only ±2 °C, and heat from the board or your hand reaches it. Keep it away from the board and wait a minute. |
 | NaN on the screen | The newest reading failed; see **last problem**. |
 
@@ -145,7 +146,7 @@ only. The protocol timing comes from the DHT11 datasheet. The extension adds:
 
 * timed reading of the single-wire protocol with timeouts, so a missing
   sensor cannot hang the program;
-* checksum and range checks, with an error code for each kind of failure;
+* checksum and range checks, with a problem code for each kind of failure;
 * the one-second rate limit and power-up wait handled for the student.
 
 ## Verification status
@@ -160,7 +161,7 @@ reads the pin, and must be confirmed on hardware:
 
 * readings on P8, P0, P1 and P2 compared with a reference thermometer and
   hygrometer;
-* how often readings fail (**no answer** / **bad reading**) over 10 minutes of
+* how often readings fail (**sensor not answering** / **bad reading**) over 10 minutes of
   continuous use, with and without the LED display and music in use;
 * **sensor not found** with the sensor unplugged, without the program hanging;
 * the board revision, module type (3-pin or 4-pin), and micro:bit version

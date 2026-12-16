@@ -3,7 +3,7 @@
 Read the air temperature from the DHT11.
 
 ```sig
-UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8).temperature(UNBdevDHT11.TemperatureUnit.Celsius)
+UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8).temperature(UNBdevDHT11.TemperatureUnit.Celsius)
 ```
 
 ## Parameters
@@ -28,9 +28,9 @@ UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8).temperature(UNBdevDHT11.Tempera
 ## Example
 
 ```blocks
-let dht11 = UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
+let dht11Sensor = UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8)
 basic.forever(function () {
-    serial.writeValue("temperature", dht11.temperature(UNBdevDHT11.TemperatureUnit.Celsius))
+    serial.writeValue("temperature", dht11Sensor.temperature(UNBdevDHT11.TemperatureUnit.Celsius))
     basic.pause(2000)
 })
 ```

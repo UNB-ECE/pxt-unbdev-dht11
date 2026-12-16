@@ -1,6 +1,6 @@
 {
     "name": "unbdev-dht11",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "DHT11 temperature and humidity sensor blocks for UNBdev.board pin terminals",
     "license": "MIT",
     "dependencies": {
@@ -13,7 +13,8 @@
         "docs/reference/dht11/create.md",
         "docs/reference/dht11/temperature.md",
         "docs/reference/dht11/humidity.md",
-        "docs/reference/dht11/last-error.md"
+        "docs/reference/dht11/last-problem.md",
+        "docs/reference/dht11/problem.md"
     ],
     "testFiles": [
         "test.ts"

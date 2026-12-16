@@ -3,14 +3,14 @@
 Find out whether the newest DHT11 reading worked.
 
 ```sig
-UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8).lastError()
+UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8).lastProblem()
 ```
 
 ## Returns
 
 * **no problem**: the reading is good.
 * **sensor not found**: the sensor did not answer. Check the wiring and power.
-* **no answer**: the sensor stopped part-way through. Check for a loose wire.
+* **sensor not answering**: the sensor stopped part-way through. Check for a loose wire.
 * **bad reading**: the checksum did not match or the values are
   impossible. Usually a one-off glitch.
 
@@ -23,10 +23,10 @@ take a new reading; it reports on the last one.
 ## Example
 
 ```blocks
-let dht11 = UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
+let dht11Sensor = UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8)
 basic.forever(function () {
-    let temperature = dht11.temperature(UNBdevDHT11.TemperatureUnit.Celsius)
-    if (dht11.lastError() == UNBdevDHT11.ErrorCode.None) {
+    let temperature = dht11Sensor.temperature(UNBdevDHT11.TemperatureUnit.Celsius)
+    if (dht11Sensor.lastProblem() == UNBdevDHT11.Problem.None) {
         basic.showNumber(temperature)
     } else {
         basic.showIcon(IconNames.No)
@@ -37,7 +37,7 @@ basic.forever(function () {
 
 ## See also
 
-**temperature**, **humidity**
+**problem**, **temperature**, **humidity**
 
 ```package
 unbdev-dht11=github:UNB-ECE/pxt-unbdev-dht11

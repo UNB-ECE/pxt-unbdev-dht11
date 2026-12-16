@@ -4,10 +4,10 @@ Create a DHT11 temperature and humidity sensor on a UNBdev.board pin
 terminal.
 
 ```sig
-UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
+UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8)
 ```
 
-The block makes a variable called **dht11** that holds the sensor. All the
+The block makes a variable called **dht11Sensor** that holds the sensor. All the
 other DHT11 blocks use that variable.
 
 ## Parameters
@@ -35,14 +35,14 @@ other DHT11 blocks use that variable.
 
 ## Put it in on start
 
-Place this block in **on start**, before anything else uses **dht11**.
+Place this block in **on start**, before anything else uses **dht11Sensor**.
 
 ## Example
 
 ```blocks
-let dht11 = UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
+let dht11Sensor = UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8)
 basic.forever(function () {
-    basic.showNumber(dht11.temperature(UNBdevDHT11.TemperatureUnit.Celsius))
+    basic.showNumber(dht11Sensor.temperature(UNBdevDHT11.TemperatureUnit.Celsius))
     basic.pause(2000)
 })
 ```

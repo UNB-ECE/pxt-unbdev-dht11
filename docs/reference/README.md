@@ -11,4 +11,5 @@ pending.
 * [Create a temperature and humidity sensor](dht11/create.md)
 * [Temperature](dht11/temperature.md)
 * [Humidity](dht11/humidity.md)
-* [Last problem](dht11/last-error.md)
+* [Last problem](dht11/last-problem.md)
+* [Problem](dht11/problem.md)

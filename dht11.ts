@@ -40,15 +40,33 @@ namespace UNBdevDHT11 {
     }
 
     /** Problem with the newest reading. */
-    export enum ErrorCode {
+    export enum Problem {
         //% block="no problem"
+        //% blockIdentity=UNBdevDHT11.problem
         None = 0,
         //% block="sensor not found"
-        NotPresent = 1,
-        //% block="no answer"
-        Timeout = 2,
+        //% blockIdentity=UNBdevDHT11.problem
+        NotFound = 1,
+        //% block="sensor not answering"
+        //% blockIdentity=UNBdevDHT11.problem
+        NotAnswering = 2,
         //% block="bad reading"
-        InvalidData = 3
+        //% blockIdentity=UNBdevDHT11.problem
+        BadReading = 3
+    }
+
+    /**
+     * A problem, to compare with last problem.
+     * @param value the problem, eg: UNBdevDHT11.Problem.None
+     */
+    //% blockId=unbdev_dht11_problem
+    //% block="$value"
+    //% shim=TD_ID
+    //% group="Check"
+    //% weight=39
+    //% help=github:unbdev-dht11/docs/reference/dht11/problem
+    export function problem(value: Problem): Problem {
+        return value
     }
 
     /** The DHT11 can be read at most once per second. */
@@ -124,14 +142,14 @@ namespace UNBdevDHT11 {
      * high) is rejected.
      */
     //% blockHidden=true
-    export function errorForBytes(bytes: number[]): ErrorCode {
-        if (!checksumOk(bytes)) return ErrorCode.InvalidData
-        if (bytes[0] == 0 && bytes[1] == 0 && bytes[2] == 0 && bytes[3] == 0) return ErrorCode.InvalidData
+    export function problemForBytes(bytes: number[]): Problem {
+        if (!checksumOk(bytes)) return Problem.BadReading
+        if (bytes[0] == 0 && bytes[1] == 0 && bytes[2] == 0 && bytes[3] == 0) return Problem.BadReading
         const humidity = humidityFromBytes(bytes)
         const temperature = temperatureFromBytes(bytes)
-        if (humidity > 100) return ErrorCode.InvalidData
-        if (temperature < -20 || temperature > 60) return ErrorCode.InvalidData
-        return ErrorCode.None
+        if (humidity > 100) return Problem.BadReading
+        if (temperature < -20 || temperature > 60) return Problem.BadReading
+        return Problem.None
     }
 
     /** Convert °C to °F. */
@@ -155,15 +173,15 @@ namespace UNBdevDHT11 {
     /**
      * One DHT11 sensor on a selected UNBdev.board pin terminal.
      *
-     * Create it with `createDHT11`. Readings are taken at most once per
+     * Create it with `createDHT11Sensor`. Readings are taken at most once per
      * second; asking for temperature and humidity in the same second uses
      * the same reading.
      */
-    export class DHT11 {
+    export class DHT11Sensor {
         private pin: DigitalPin
         private temperatureC = NaN
         private humidityPercent = NaN
-        private error = ErrorCode.None
+        private error = Problem.None
         private lastAttemptMs = -1
         private busy = false
 
@@ -174,7 +192,7 @@ namespace UNBdevDHT11 {
         /** Read the temperature. NaN when the newest reading failed. */
         //% blockId=unbdev_dht11_temperature
         //% block="$this temperature in $unit"
-        //% this.shadow=variables_get this.defl=dht11
+        //% this.shadow=variables_get this.defl=dht11Sensor
         //% group="Read"
         //% weight=90
         //% help=github:unbdev-dht11/docs/reference/dht11/temperature
@@ -187,7 +205,7 @@ namespace UNBdevDHT11 {
         /** Read the relative humidity in percent. NaN when the newest reading failed. */
         //% blockId=unbdev_dht11_humidity
         //% block="$this humidity (\\%)"
-        //% this.shadow=variables_get this.defl=dht11
+        //% this.shadow=variables_get this.defl=dht11Sensor
         //% group="Read"
         //% weight=85
         //% help=github:unbdev-dht11/docs/reference/dht11/humidity
@@ -197,13 +215,13 @@ namespace UNBdevDHT11 {
         }
 
         /** The problem with the newest reading, or none. */
-        //% blockId=unbdev_dht11_last_error
+        //% blockId=unbdev_dht11_last_problem
         //% block="$this last problem"
-        //% this.shadow=variables_get this.defl=dht11
+        //% this.shadow=variables_get this.defl=dht11Sensor
         //% group="Check"
         //% weight=40
-        //% help=github:unbdev-dht11/docs/reference/dht11/last-error
-        lastError(): ErrorCode {
+        //% help=github:unbdev-dht11/docs/reference/dht11/last-problem
+        lastProblem(): Problem {
             return this.error
         }
 
@@ -218,14 +236,14 @@ namespace UNBdevDHT11 {
             if (now < POWER_UP_MS) basic.pause(POWER_UP_MS - now)
             this.lastAttemptMs = input.runningTime()
             this.error = this.read()
-            if (this.error != ErrorCode.None) {
+            if (this.error != Problem.None) {
                 this.temperatureC = NaN
                 this.humidityPercent = NaN
             }
             this.busy = false
         }
 
-        private read(): ErrorCode {
+        private read(): Problem {
             const pin = this.pin
             const highUs: number[] = []
 
@@ -237,24 +255,24 @@ namespace UNBdevDHT11 {
 
             // Response: the sensor pulls low for 80 us, then high for 80 us,
             // then low again to start the first bit.
-            if (!waitForLevel(pin, 0, RESPONSE_TIMEOUT_US)) return ErrorCode.NotPresent
-            if (!waitForLevel(pin, 1, RESPONSE_TIMEOUT_US)) return ErrorCode.NotPresent
-            if (!waitForLevel(pin, 0, RESPONSE_TIMEOUT_US)) return ErrorCode.Timeout
+            if (!waitForLevel(pin, 0, RESPONSE_TIMEOUT_US)) return Problem.NotFound
+            if (!waitForLevel(pin, 1, RESPONSE_TIMEOUT_US)) return Problem.NotFound
+            if (!waitForLevel(pin, 0, RESPONSE_TIMEOUT_US)) return Problem.NotAnswering
 
             // 40 bits: time each high pulse.
             for (let i = 0; i < BITS; i++) {
-                if (!waitForLevel(pin, 1, BIT_TIMEOUT_US)) return ErrorCode.Timeout
+                if (!waitForLevel(pin, 1, BIT_TIMEOUT_US)) return Problem.NotAnswering
                 const start = control.micros()
-                if (!waitForLevel(pin, 0, BIT_TIMEOUT_US)) return ErrorCode.Timeout
+                if (!waitForLevel(pin, 0, BIT_TIMEOUT_US)) return Problem.NotAnswering
                 highUs.push(control.micros() - start)
             }
 
             const bytes = bytesFromPulses(highUs)
-            const error = errorForBytes(bytes)
-            if (error != ErrorCode.None) return error
+            const error = problemForBytes(bytes)
+            if (error != Problem.None) return error
             this.humidityPercent = humidityFromBytes(bytes)
             this.temperatureC = temperatureFromBytes(bytes)
-            return ErrorCode.None
+            return Problem.None
         }
     }
 
@@ -262,11 +280,11 @@ namespace UNBdevDHT11 {
     //% blockId=unbdev_dht11_create
     //% block="UNBdev.board DHT11 temperature & humidity sensor on $terminal"
     //% terminal.defl=UNBdevDHT11.Terminal.P8
-    //% blockSetVariable="dht11"
+    //% blockSetVariable="dht11Sensor"
     //% group="Read"
     //% weight=100
     //% help=github:unbdev-dht11/docs/reference/dht11/create
-    export function createDHT11(terminal: Terminal): DHT11 {
-        return new DHT11(terminal)
+    export function createDHT11Sensor(terminal: Terminal): DHT11Sensor {
+        return new DHT11Sensor(terminal)
     }
 }

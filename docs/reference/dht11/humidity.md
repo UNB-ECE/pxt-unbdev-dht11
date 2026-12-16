@@ -3,7 +3,7 @@
 Read the relative humidity from the DHT11.
 
 ```sig
-UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8).humidity()
+UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8).humidity()
 ```
 
 ## Returns
@@ -23,9 +23,9 @@ UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8).humidity()
 ## Example
 
 ```blocks
-let dht11 = UNBdevDHT11.createDHT11(UNBdevDHT11.Terminal.P8)
+let dht11Sensor = UNBdevDHT11.createDHT11Sensor(UNBdevDHT11.Terminal.P8)
 basic.forever(function () {
-    led.plotBarGraph(dht11.humidity(), 100)
+    led.plotBarGraph(dht11Sensor.humidity(), 100)
     basic.pause(2000)
 })
 ```
